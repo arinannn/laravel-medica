@@ -11,3 +11,5 @@ Route::middleware('auth')->group(function () {
         Route::livewire('/admin/orders', 'pages::admin.orders')->name('admin.orders');
     });
 });
+
+require __DIR__.'/settings.php';

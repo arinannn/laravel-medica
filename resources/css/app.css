@@ -64,3 +64,7 @@ select:focus[data-flux-control] {
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
+
+/* Keep long patient input inside the example layouts. */
+main, dd, [data-flux-main] { min-width: 0; }
+dd { overflow-wrap: anywhere; }

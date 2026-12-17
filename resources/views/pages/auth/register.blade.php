@@ -1,6 +1,6 @@
-<x-layouts::auth :title="__('Register')">
+<x-layouts::auth :title="__('Регистрация')">
     <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Create an account')" :description="__('Enter your details below to create your account')" />
+        <x-auth-header :title="__('Регистрация в MedLine')" :description="__('Заполните данные, чтобы записываться к врачу')" />
 
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
@@ -9,15 +9,51 @@
             @csrf
             <!-- Name -->
             <flux:input
-                name="name"
-                :label="__('Name')"
-                :value="old('name')"
+                name="lastname"
+                label="Фамилия"
+                :value="old('lastname')"
                 type="text"
                 required
                 autofocus
-                autocomplete="name"
-                :placeholder="__('Full name')"
-            />
+                autocomplete="family-name" />
+            <flux:input
+                name="firstname"
+                label="Имя"
+                :value="old('firstname')"
+                type="text"
+                required
+                autofocus
+                autocomplete="given-name" />
+
+            <flux:input
+                name="middlename"
+                label="Отчество"
+                :value="old('middlename')"
+                type="text"
+
+                autofocus
+                autocomplete="additional-name" />
+
+            <flux:input
+                name="tel"
+                data-phone-mask inputmode="tel" placeholder="+7 (999) 999-99-99" maxlength="18" pattern="\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}"
+                label="Телефон"
+                :value="old('tel')"
+                type="tel"
+                required
+                autofocus
+                autocomplete="tel" />
+
+            <flux:input
+                name="login"
+                label="Логин"
+                :value="old('login')"
+                type="text"
+                required
+                autofocus
+                autocomplete="username" />
+
+
 
             <!-- Email Address -->
             <flux:input
@@ -27,8 +63,7 @@
                 type="email"
                 required
                 autocomplete="email"
-                placeholder="email@example.com"
-            />
+                placeholder="email@example.com" />
 
             <!-- Password -->
             <flux:input
@@ -39,8 +74,7 @@
                 autocomplete="new-password"
                 :placeholder="__('Password')"
                 passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
-            />
+                viewable />
 
             <!-- Confirm Password -->
             <flux:input
@@ -51,8 +85,7 @@
                 autocomplete="new-password"
                 :placeholder="__('Confirm password')"
                 passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
-            />
+                viewable />
 
             <div class="flex items-center justify-end">
                 <flux:button type="submit" variant="primary" class="w-full" data-test="register-user-button">
